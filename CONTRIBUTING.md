@@ -1,8 +1,8 @@
 # Contributing
 
-This repository is a simplified derivative of `dsh-gui-auth-url` v0.8.3 (see
-`RESTORE-NOTES.md`). It keeps only the `gui_auth_url` tool and the `/auth-url`
-slash command.
+This repository is a simplified derivative of `dsh-gui-auth-url` v0.8.3
+(restoration notes are kept outside this repository). It keeps only the
+`gui_auth_url` tool and the `/auth-url` slash command.
 
 ## Requirements
 
