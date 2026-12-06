@@ -23,7 +23,6 @@ jobs:
           npm run check
           npm test
           npm run check:pack
-          npm run smoke
       - name: Publish to npm
         run: npm publish --provenance --access public
         env:

@@ -1,22 +1,20 @@
 {
   "name": "dsh-gui-auth-url",
   "version": "0.8.3",
-  "displayName": "Temporary Authenticated DSH Web",
-  "description": "Expose the running DeepSeek Harness Web GUI's authenticated URL to agents, and provide per-session temporary DSH Web instances (own process, throwaway DSH_HOME, own port) from the /dsh-web command or the dsh_web_start / dsh_web_restart tools.",
+  "displayName": "Authenticated DSH Web URL",
+  "description": "Expose the running DeepSeek Harness Web GUI's authenticated URL to agents (gui_auth_url) and to humans through the /auth-url slash command.",
   "license": "MIT",
   "author": "NingYuanLee",
   "type": "module",
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js",
-    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "src",
-    "client.js",
     "cordis.patch.yml",
     "locale",
     "icon.svg",
@@ -27,9 +25,8 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
-    "check": "node --check src/index.js && node --check src/auth-url.js && node --check src/api-key.js && node --check src/command.js && node --check src/launch-options.js && node --check src/instance-home.js && node --check src/isolated-tool.js && node --check src/isolated-web.js && node --check client.js",
+    "check": "node --check src/index.js && node --check src/auth-url.js && node --check src/command.js",
     "check:pack": "node scripts/check-pack.mjs",
-    "smoke": "node scripts/smoke-isolated.mjs",
     "prepublishOnly": "npm test && npm run check && npm run check:pack",
     "preversion": "npm run prepublishOnly",
     "release": "node scripts/release.mjs"
@@ -55,11 +52,9 @@
     "cordis",
     "gui",
     "web-gui",
-    "browser-automation",
     "authenticated-url",
     "agent-tool",
-    "slash-command",
-    "human-command"
+    "slash-command"
   ],
   "publishConfig": {
     "registry": "https://registry.npmjs.org",
@@ -69,9 +64,6 @@
     "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web"
     }
   },
   "peerDependencies": {

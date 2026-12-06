@@ -1,41 +1,36 @@
 # Contributing
 
-This repository is a restored source tree of `dsh-gui-auth-url` v0.8.3 (see
-`RESTORE-NOTES.md`). The runtime files under `src/`, `client.js`, `locale/` and
-the documentation are the published release; the `test/`, `scripts/` and
-`.github/` trees were reconstructed to make the project developable again.
+This repository is a simplified derivative of `dsh-gui-auth-url` v0.8.3 (see
+`RESTORE-NOTES.md`). It keeps only the `gui_auth_url` tool and the `/auth-url`
+slash command.
 
 ## Requirements
 
 - Node.js `>=22.19.0`
-- npm (the project uses `npm` for scripts; `packageManager` names pnpm for local
-  development if you prefer it)
+- npm (scripts use npm; `packageManager` names pnpm if you prefer it)
 
 ## Layout
 
-- `src/` — plugin runtime (`index.js`, `auth-url.js`, `api-key.js`, `command.js`,
-  `launch-options.js`, `instance-home.js`, `isolated-tool.js`, `isolated-web.js`)
-- `client.js` — Web GUI client logic
-- `locale/` — translated UI strings
-- `test/` — unit tests (`node --test test/*.test.js`)
+- `src/index.js` — Cordis entry: registers `gui_auth_url`
+- `src/auth-url.js` — pure URL resolution helpers
+- `src/command.js` — `/auth-url` command
+- `locale/` — display metadata (`en`, `zh`)
+- `test/` — `node:test` unit tests
 - `scripts/check-pack.mjs` — verifies what `npm publish` would ship
-- `scripts/smoke-isolated.mjs` — drives the isolated-instance manager with doubles
 - `scripts/release.mjs` — release helper
 
 ## Before opening a pull request
 
 ```sh
-npm run check       # syntax check every runtime file
-npm test            # unit tests
-npm run check:pack  # make sure no dev file leaks into the published package
-npm run smoke       # isolated-instance manager smoke test
+npm run check
+npm test
+npm run check:pack
 ```
 
-All four commands must pass. `npm test` runs on the built-in `node:test` runner
-and needs no dependency install, because the tests only exercise Node built-ins
-and the plugin's own modules.
+All three must pass. The tests need no dependency install: they exercise only
+Node built-ins and the plugin's own modules.
 
 ## License
 
-By contributing you agree that your changes are released under the MIT License in
-`LICENSE`.
+By contributing you agree your changes are released under the MIT License in
+`LICENSE`. Original author: **NingYuanLee**.

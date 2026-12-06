@@ -24,7 +24,6 @@ const pkg = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8')
 /** Files the published package must contain. */
 const REQUIRED = [
 	'package.json',
-	'client.js',
 	'cordis.patch.yml',
 	'icon.svg',
 	'LICENSE',
@@ -32,22 +31,11 @@ const REQUIRED = [
 	'SECURITY.md',
 	'README.md',
 	'README-zh.md',
-	'README-es.md',
-	'README-pt.md',
-	'README-hi.md',
 	'locale/en.json',
-	'locale/es.json',
 	'locale/zh.json',
-	'locale/pt.json',
-	'locale/hi.json',
 	'src/index.js',
 	'src/auth-url.js',
-	'src/api-key.js',
 	'src/command.js',
-	'src/launch-options.js',
-	'src/instance-home.js',
-	'src/isolated-tool.js',
-	'src/isolated-web.js',
 ];
 
 /** Development-only paths that must never be published. */
@@ -66,7 +54,6 @@ const FORBIDDEN = [
 const ALLOWED_PREFIXES = ['src/', 'locale/'];
 const ALLOWED_ROOT = new Set([
 	'package.json',
-	'client.js',
 	'cordis.patch.yml',
 	'icon.svg',
 	'LICENSE',

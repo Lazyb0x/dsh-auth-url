@@ -29,5 +29,3 @@ jobs:
         run: npm test
       - name: Pack contents
         run: npm run check:pack
-      - name: Isolated-instance smoke
-        run: npm run smoke

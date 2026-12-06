@@ -1,5 +1,12 @@
 # Changelog
 
+## 本地精简版（未发布）
+
+- 只保留 `gui_auth_url` 工具，并新增 `/auth-url` 斜杠命令（返回同一个鉴权地址，不打开浏览器）。
+- 移除原插件的隔离实例功能：`dsh_web_start` / `dsh_web_restart` / `dsh_web_stop` / `dsh_web_status`、`/dsh-web`，以及对应的 `src/api-key.js`、`src/launch-options.js`、`src/instance-home.js`、`src/isolated-tool.js`、`src/isolated-web.js`、`client.js`。
+- 文档精简为中英两份，移除 es / pt / hi 三语 README 与 `locale`。
+- 原作者 **NingYuanLee**，MIT，保持不变。
+
 ## 未发布（Unreleased）
 
 - **发布流程改用 npm 官方 trusted publishing (OIDC)**：`.github/workflows/publish.yml` 不再读取仓库 Secret，也没有「没有令牌就跳过」的分支——`permissions` 里加 `id-token: write`，工作流直接 `npm publish`，npm 用 OIDC 换取短期发布令牌并自动附带 provenance。登记前提：npmjs.com → 包 Settings → Trusted publishing → GitHub Actions，Organization/user 填 `NingYuanLee`、Repository 填 `dsh-gui-auth-url`、Workflow filename 填 `publish.yml`（只写文件名，含 `.yml`，大小写完全一致）、Environment 留空；也可以用 CLI 一条命令登记：`npm trust github dsh-gui-auth-url --file publish.yml --repo NingYuanLee/dsh-gui-auth-url --allow-publish`（需 npm ≥ 11.15.0、账号开 2FA、包已在 registry 上；`--allow-publish` 允许 `npm publish`）。trusted publishing 要求 npm CLI ≥ 11.5.1、Node ≥ 22.14.0，因此发布工作流固定在 Node 24（自带 npm 11.16），两者都满足。发版校验、重试、registry 复核与 GitHub Release 等原有逻辑不变。

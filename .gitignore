@@ -8,6 +8,5 @@ coverage/
 *.log
 .env
 
-# scratch directories created by the reconstructed test/scripts
+# scratch directories created by the reconstructed tests
 test/.tmp-*/
-scripts/.tmp-smoke-*/
