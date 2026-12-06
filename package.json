@@ -1,6 +1,6 @@
 {
   "name": "dsh-auth-url",
-  "version": "0.8.3",
+  "version": "0.1.0",
   "displayName": "DSH Auth URL",
   "description": "DSH Auth URL — expose the running DeepSeek Harness Web GUI's authenticated URL to agents (gui_auth_url) and to humans through the /auth-url slash command.",
   "license": "MIT",
@@ -43,11 +43,11 @@
   "packageManager": "pnpm@11.7.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/REPLACE-ME/dsh-auth-url.git"
+    "url": "git+https://github.com/Lazyb0x/dsh-auth-url.git"
   },
-  "homepage": "https://github.com/REPLACE-ME/dsh-auth-url#readme",
+  "homepage": "https://github.com/Lazyb0x/dsh-auth-url#readme",
   "bugs": {
-    "url": "https://github.com/REPLACE-ME/dsh-auth-url/issues"
+    "url": "https://github.com/Lazyb0x/dsh-auth-url/issues"
   },
   "keywords": [
     "dsh",

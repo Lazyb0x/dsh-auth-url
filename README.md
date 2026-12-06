@@ -47,13 +47,26 @@ origin and carry exactly one `token`.
 ## Install
 
 ```bash
-cd <this-repository>
+# install straight from GitHub (recommended)
+dsh plugin --profile web add github:Lazyb0x/dsh-auth-url
+# or, inside a clone of this repository:
 dsh plugin --profile web add .
-# or, from a published package:
+# or, from npm after it is published:
 dsh plugin --profile web add dsh-auth-url
 ```
 
 Restart DeepSeek Harness afterwards.
+
+### Updates
+
+Re-run the same `dsh plugin --profile web add ...` command to pick up a newer
+commit. Pin a tag when you want a stable version:
+
+```bash
+dsh plugin --profile web add github:Lazyb0x/dsh-auth-url#v0.1.0
+```
+
+Repository: <https://github.com/Lazyb0x/dsh-auth-url>
 
 ## Usage
 

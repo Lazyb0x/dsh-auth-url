@@ -43,13 +43,25 @@ dsh web: http://127.0.0.1:3080/?token=...
 ## 安装
 
 ```bash
-cd <本仓库目录>
+# 直接从 GitHub 安装（推荐）
+dsh plugin --profile web add github:Lazyb0x/dsh-auth-url
+# 或在克隆下来的仓库目录里：
 dsh plugin --profile web add .
-# 或安装已发布包：
+# 或发布到 npm 后：
 dsh plugin --profile web add dsh-auth-url
 ```
 
 安装后重启 DeepSeek Harness。
+
+### 更新
+
+重新执行同一条 `dsh plugin --profile web add ...` 即可拿到更新的提交；需要固定版本时用 tag：
+
+```bash
+dsh plugin --profile web add github:Lazyb0x/dsh-auth-url#v0.1.0
+```
+
+仓库地址：<https://github.com/Lazyb0x/dsh-auth-url>
 
 ## 使用
 
