@@ -71,7 +71,9 @@ Restart DeepSeek Harness afterwards.
 ```
 
 The model sees the `url`, and programmatic callers can read the other fields.
-The `/auth-url` command returns the same `url` as plain text.
+The `/auth-url` command returns the same `url`, rendered as a card with
+**Copy link** / **Open in browser**; in a blank Session (no transcript) it shows
+a dismissible overlay instead.
 
 ## Configuration
 
@@ -115,4 +117,4 @@ npm run release -- patch|minor|major   # release helper
 ## License
 
 MIT. Original author and copyright holder: **NingYuanLee**. Modifications for
-this simplified derivative: **Lazyb0x** (Copyright © 2026). See [LICENSE](LICENSE).
+this simplified derivative: **Lazyb0x**. See [LICENSE](LICENSE).

@@ -12,12 +12,14 @@
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "client.js",
     "cordis.patch.yml",
     "locale",
     "icon.svg",
@@ -28,7 +30,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
-    "check": "node --check src/index.js && node --check src/auth-url.js && node --check src/command.js",
+    "check": "node --check src/index.js && node --check src/auth-url.js && node --check src/command.js && node --check client.js",
     "check:pack": "node scripts/check-pack.mjs",
     "prepublishOnly": "npm test && npm run check && npm run check:pack",
     "preversion": "npm run prepublishOnly",
@@ -67,6 +69,15 @@
     "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ]
     }
   },
   "peerDependencies": {

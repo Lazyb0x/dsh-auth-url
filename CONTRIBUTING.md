@@ -14,6 +14,7 @@ slash command.
 - `src/index.js` — Cordis entry: registers `gui_auth_url`
 - `src/auth-url.js` — pure URL resolution helpers
 - `src/command.js` — `/auth-url` command
+- `client.js` — Web client: prominent `/auth-url` card and blank-Session overlay
 - `locale/` — display metadata (`en`, `zh`)
 - `test/` — `node:test` unit tests
 - `scripts/check-pack.mjs` — verifies what `npm publish` would ship

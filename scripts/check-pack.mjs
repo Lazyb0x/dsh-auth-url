@@ -24,6 +24,7 @@ const pkg = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8')
 /** Files the published package must contain. */
 const REQUIRED = [
 	'package.json',
+	'client.js',
 	'cordis.patch.yml',
 	'icon.svg',
 	'LICENSE',
@@ -54,6 +55,7 @@ const FORBIDDEN = [
 const ALLOWED_PREFIXES = ['src/', 'locale/'];
 const ALLOWED_ROOT = new Set([
 	'package.json',
+	'client.js',
 	'cordis.patch.yml',
 	'icon.svg',
 	'LICENSE',
