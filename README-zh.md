@@ -106,5 +106,5 @@ npm run release -- patch|minor|major   # 发版辅助
 
 ## 许可
 
-MIT。原作者与版权持有人：**NingYuanLee**。本精简衍生版沿用同一许可证，详见
-[LICENSE](LICENSE)。
+MIT。原作者与版权持有人：**NingYuanLee**；本精简衍生版的修改部分版权：**Lazyb0x**
+（Copyright © 2026）。详见 [LICENSE](LICENSE)。

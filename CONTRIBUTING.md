@@ -33,4 +33,5 @@ Node built-ins and the plugin's own modules.
 ## License
 
 By contributing you agree your changes are released under the MIT License in
-`LICENSE`. Original author: **NingYuanLee**.
+`LICENSE`. Original author: **NingYuanLee**; simplified derivative maintained by
+**Lazyb0x** (Copyright © 2026).

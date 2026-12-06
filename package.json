@@ -5,6 +5,9 @@
   "description": "Expose the running DeepSeek Harness Web GUI's authenticated URL to agents (gui_auth_url) and to humans through the /auth-url slash command.",
   "license": "MIT",
   "author": "NingYuanLee",
+  "contributors": [
+    "Lazyb0x (simplified derivative)"
+  ],
   "type": "module",
   "main": "src/index.js",
   "exports": {

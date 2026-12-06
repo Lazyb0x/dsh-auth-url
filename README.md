@@ -113,5 +113,5 @@ npm run release -- patch|minor|major   # release helper
 
 ## License
 
-MIT. Original author and copyright holder: **NingYuanLee**. This simplified
-derivative keeps the same license; see [LICENSE](LICENSE).
+MIT. Original author and copyright holder: **NingYuanLee**. Modifications for
+this simplified derivative: **Lazyb0x** (Copyright © 2026). See [LICENSE](LICENSE).
