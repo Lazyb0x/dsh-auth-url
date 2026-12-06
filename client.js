@@ -88,10 +88,13 @@
 			padding: '6px 12px',
 			border: '0',
 			borderRadius: '8px',
-			background: 'var(--dsw-alias-brand-primary, #2f6fed)',
-			color: '#fff',
+			// Fixed accessible blue: the host's brand token can be near-white in a
+			// dark theme, which made white text unreadable on it.
+			background: '#2f6fed',
+			color: '#ffffff',
 			cursor: 'pointer',
 			fontSize: '12.5px',
+			fontWeight: '600',
 		},
 		secondary: {
 			padding: '5px 12px',

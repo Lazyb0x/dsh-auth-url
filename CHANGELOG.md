@@ -2,7 +2,7 @@
 
 ## 本地精简版（未发布）
 
-- `/auth-url` 的展示加强：对话内渲染成带「复制链接 / 在浏览器打开」的卡片；空白会话改用可关闭的地址浮层。新增 `client.js` 客户端补丁（`conversation.chat.commandview` 插槽 + `shell.overlay`）。
+- `/auth-url` 的展示加强：对话内渲染成带「复制链接 / 在浏览器打开」的卡片；空白会话改用可关闭的地址浮层。新增 `client.js` 客户端补丁（`conversation.chat.commandview` 插槽 + `shell.overlay`）。修复深色主题下主按钮底色为白、白字不可读的问题（固定为蓝色底 + 白字）。
 - 插件改名为 **dsh-auth-url**：包名 `dsh-gui-auth-url` → `dsh-auth-url`，Cordis 条目 id `gui-auth-url` → `auth-url`；显示名中文「DSH 鉴权地址」、英文「DSH Auth URL」；工具名 `gui_auth_url` 与命令 `/auth-url` 保持不变。
 - 只保留 `gui_auth_url` 工具，并新增 `/auth-url` 斜杠命令（返回同一个鉴权地址，不打开浏览器）。
 - 移除原插件的隔离实例功能：`dsh_web_start` / `dsh_web_restart` / `dsh_web_stop` / `dsh_web_status`、`/dsh-web`，以及对应的 `src/api-key.js`、`src/launch-options.js`、`src/instance-home.js`、`src/isolated-tool.js`、`src/isolated-web.js`、`client.js`。
