@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,6 +13,8 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,6 +27,10 @@ jobs:
           npm test
           npm run check:pack
       - name: Publish to npm
+        if: env.NPM_TOKEN != ''
         run: npm publish --provenance --access public
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ env.NPM_TOKEN }}
+      - name: Skip npm publish (no NPM_TOKEN secret)
+        if: env.NPM_TOKEN == ''
+        run: echo "NPM_TOKEN is not configured; GitHub tag/release is available, npm publish skipped."
