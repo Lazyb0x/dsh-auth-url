@@ -1,6 +1,6 @@
 # Security
 
-`dsh-gui-auth-url` returns the running DSH Web GUI's authenticated URL. That URL
+`dsh-auth-url` returns the running DSH Web GUI's authenticated URL. That URL
 carries the Host process's launch token, so treat it as a live session
 credential.
 

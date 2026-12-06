@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "鉴权 DSH Web 地址",
+    "title": "DSH 鉴权地址",
     "description": "把当前 DeepSeek Harness Web GUI 的合法带 token 地址交给 agent（gui_auth_url 工具）或用户（/auth-url 斜杠命令）。"
   }
 }

@@ -1,7 +1,7 @@
-# dsh-gui-auth-url
+# dsh-auth-url
 
 > DeepSeek Harness third-party community plugin — not an official DeepSeek
-> product. MIT License.
+> product. MIT License. 中文名：**DSH 鉴权地址**。
 
 Expose the running DeepSeek Harness Web GUI's **authenticated URL** — the one
 carrying the launch token — to agents and to the person using that GUI:
@@ -47,9 +47,10 @@ origin and carry exactly one `token`.
 ## Install
 
 ```bash
-dsh plugin --profile web add ./dsh-gui-auth-url
+cd <this-repository>
+dsh plugin --profile web add .
 # or, from a published package:
-dsh plugin --profile web add dsh-gui-auth-url
+dsh plugin --profile web add dsh-auth-url
 ```
 
 Restart DeepSeek Harness afterwards.
@@ -79,7 +80,7 @@ The `/auth-url` command returns the same `url` as plain text.
 | `allowPublic` | `false` | Permit attaching the launch token to a non-loopback advertised host. Leave closed on a loopback desktop profile. |
 
 ```yaml
-- id: gui-auth-url
+- id: auth-url
   config:
     allowPublic: false
 ```

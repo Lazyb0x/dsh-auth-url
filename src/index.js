@@ -1,5 +1,5 @@
 /**
- * @module dsh-gui-auth-url
+ * @module dsh-auth-url
  *
  * Expose the running Web GUI's authenticated address to the agent and to the
  * person using that GUI.
@@ -21,7 +21,7 @@ import { defineTool } from '@deepseek-ai/dsh-tools';
 import { resolveGuiAuthUrl } from './auth-url.js';
 import { registerAuthUrlCommand } from './command.js';
 
-export const name = 'gui-auth-url';
+export const name = 'auth-url';
 
 /** Services required before the tool can mint anything. */
 export const inject = ['connection', 'tools'];
@@ -33,7 +33,7 @@ export const inject = ['connection', 'tools'];
 export const Config = {
 	'~standard': {
 		version: 1,
-		vendor: 'dsh-gui-auth-url',
+		vendor: 'dsh-auth-url',
 		validate(value) {
 			if (value === undefined || value === null) return { value: { allowPublic: false } };
 			if (typeof value !== 'object' || Array.isArray(value)) {

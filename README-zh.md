@@ -1,6 +1,7 @@
-# dsh-gui-auth-url
+# dsh-auth-url
 
 > DeepSeek Harness 第三方社区插件 —— 非 DeepSeek 官方产品，MIT 许可。
+> 中文名：**DSH 鉴权地址**；英文名：**DSH Auth URL**。
 
 把当前运行中的 DeepSeek Harness Web GUI 的**合法带 token 地址**交给 agent 和
 正在使用该 GUI 的人：
@@ -42,9 +43,10 @@ dsh web: http://127.0.0.1:3080/?token=...
 ## 安装
 
 ```bash
-dsh plugin --profile web add ./dsh-gui-auth-url
+cd <本仓库目录>
+dsh plugin --profile web add .
 # 或安装已发布包：
-dsh plugin --profile web add dsh-gui-auth-url
+dsh plugin --profile web add dsh-auth-url
 ```
 
 安装后重启 DeepSeek Harness。
@@ -74,7 +76,7 @@ dsh plugin --profile web add dsh-gui-auth-url
 | `allowPublic` | `false` | 允许把启动令牌贴到非回环的广告主机上。回环桌面 profile 不要打开。 |
 
 ```yaml
-- id: gui-auth-url
+- id: auth-url
   config:
     allowPublic: false
 ```

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Release one version of `dsh-gui-auth-url`.
+ * Release one version of `dsh-auth-url`.
  *
  * Sequence: verify a clean tree, run the full check suite, bump the version
  * (which triggers `preversion` -> `prepublishOnly`), commit the bump and its tag,

@@ -1,5 +1,5 @@
 /**
- * @module dsh-gui-auth-url/auth-url
+ * @module dsh-auth-url/auth-url
  *
  * Pure helpers that turn the live Host services into a usable Web GUI address.
  *
@@ -61,7 +61,7 @@ export function resolveGuiBaseUrl(ctx) {
 			return `${webServer.protocol}//127.0.0.1:${String(webServer.port)}`;
 		}
 	}
-	throw new Error('gui-auth-url: this profile serves no Web GUI (no webApp or webServer service); start the Web UI first');
+	throw new Error('dsh-auth-url: this profile serves no Web GUI (no webApp or webServer service); start the Web UI first');
 }
 
 /**
@@ -75,13 +75,13 @@ function assertHttpBase(baseUrl) {
 	try {
 		base = new URL(baseUrl);
 	} catch {
-		throw new Error('gui-auth-url: base URL must be an absolute http or https URL');
+		throw new Error('dsh-auth-url: base URL must be an absolute http or https URL');
 	}
 	if (base.protocol !== 'http:' && base.protocol !== 'https:') {
-		throw new Error('gui-auth-url: base URL must be http or https');
+		throw new Error('dsh-auth-url: base URL must be http or https');
 	}
 	if (base.username !== '' || base.password !== '') {
-		throw new Error('gui-auth-url: base URL must not include credentials');
+		throw new Error('dsh-auth-url: base URL must not include credentials');
 	}
 	return base;
 }
@@ -112,26 +112,26 @@ function isLoopbackHost(hostname) {
  */
 function assertAuthResult(base, url) {
 	if (typeof url !== 'string' || url === '') {
-		throw new Error('gui-auth-url: authenticated URL must be a non-empty string');
+		throw new Error('dsh-auth-url: authenticated URL must be a non-empty string');
 	}
 	let parsed;
 	try {
 		parsed = new URL(url);
 	} catch {
-		throw new Error('gui-auth-url: authenticated URL must be an absolute http or https URL');
+		throw new Error('dsh-auth-url: authenticated URL must be an absolute http or https URL');
 	}
 	if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-		throw new Error('gui-auth-url: authenticated URL must be http or https');
+		throw new Error('dsh-auth-url: authenticated URL must be http or https');
 	}
 	if (parsed.username !== '' || parsed.password !== '') {
-		throw new Error('gui-auth-url: authenticated URL must not include credentials');
+		throw new Error('dsh-auth-url: authenticated URL must not include credentials');
 	}
 	if (parsed.origin !== base.origin) {
-		throw new Error('gui-auth-url: authenticated URL origin does not match the GUI origin');
+		throw new Error('dsh-auth-url: authenticated URL origin does not match the GUI origin');
 	}
 	const tokens = parsed.searchParams.getAll('token').filter((token) => token !== '');
 	if (tokens.length !== 1) {
-		throw new Error('gui-auth-url: authenticated URL must carry exactly one token');
+		throw new Error('dsh-auth-url: authenticated URL must carry exactly one token');
 	}
 	return parsed;
 }
@@ -148,11 +148,11 @@ export function resolveGuiAuthUrl(ctx, options = {}) {
 	const baseUrl = resolveGuiBaseUrl(ctx);
 	const base = assertHttpBase(baseUrl);
 	if (!allowPublic && !isLoopbackHost(base.hostname)) {
-		throw new Error('gui-auth-url: refusing to attach the launch token to a non-loopback host');
+		throw new Error('dsh-auth-url: refusing to attach the launch token to a non-loopback host');
 	}
 	const connection = service(ctx, CONNECTION);
 	if (connection === undefined || typeof connection.authenticatedUrl !== 'function') {
-		throw new Error('gui-auth-url: the connection service is unavailable, so no browser session can be minted');
+		throw new Error('dsh-auth-url: the connection service is unavailable, so no browser session can be minted');
 	}
 	const url = connection.authenticatedUrl(baseUrl);
 	const parsed = assertAuthResult(base, url);

@@ -2,6 +2,7 @@
 
 ## 本地精简版（未发布）
 
+- 插件改名为 **dsh-auth-url**：包名 `dsh-gui-auth-url` → `dsh-auth-url`，Cordis 条目 id `gui-auth-url` → `auth-url`；显示名中文「DSH 鉴权地址」、英文「DSH Auth URL」；工具名 `gui_auth_url` 与命令 `/auth-url` 保持不变。
 - 只保留 `gui_auth_url` 工具，并新增 `/auth-url` 斜杠命令（返回同一个鉴权地址，不打开浏览器）。
 - 移除原插件的隔离实例功能：`dsh_web_start` / `dsh_web_restart` / `dsh_web_stop` / `dsh_web_status`、`/dsh-web`，以及对应的 `src/api-key.js`、`src/launch-options.js`、`src/instance-home.js`、`src/isolated-tool.js`、`src/isolated-web.js`、`client.js`。
 - 文档精简为中英两份，移除 es / pt / hi 三语 README 与 `locale`。

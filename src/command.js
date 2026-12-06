@@ -1,5 +1,5 @@
 /**
- * @module dsh-gui-auth-url/command
+ * @module dsh-auth-url/command
  *
  * Human half of the plugin: `/auth-url` returns exactly the same authenticated
  * Web GUI address as the `gui_auth_url` agent tool.
