@@ -1,0 +1,11 @@
+# Keep the restored release bytes verbatim (LF in the tree and on checkout);
+# the published tarball and SHA256SUMS.txt were produced from LF sources.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.tgz binary
+*.ico binary

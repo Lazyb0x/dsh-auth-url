@@ -1,0 +1,13 @@
+# created by restore process (not part of the original npm tarball)
+node_modules/
+*.tgz
+.npm-cache/
+npm-debug.log*
+.DS_Store
+coverage/
+*.log
+.env
+
+# scratch directories created by the reconstructed test/scripts
+test/.tmp-*/
+scripts/.tmp-smoke-*/

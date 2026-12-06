@@ -1,0 +1,3 @@
+- insert:
+    - id: gui-auth-url
+      name: dsh-gui-auth-url
